@@ -245,8 +245,8 @@
 <input type="text" id="nombre" name="nombre" maxlength="80" autocomplete="name" required>
 <label for="negocio">Nombre del negocio</label>
 <input type="text" id="negocio" name="negocio" maxlength="120" autocomplete="organization" required>
-<label for="contacto">Teléfono o correo para responderte</label>
-<input type="text" id="contacto" name="contacto" maxlength="120" autocomplete="tel" required>
+<label for="dato-contacto">Teléfono o correo para responderte</label>
+<input type="text" id="dato-contacto" name="contacto" maxlength="120" autocomplete="tel" required>
 <label for="mensaje">¿Qué necesitas?</label>
 <textarea id="mensaje" name="mensaje" rows="4" maxlength="2000" required></textarea>
 <div class="campo-trampa" aria-hidden="true">
@@ -278,6 +278,8 @@ var boton = form.querySelector('button[type="submit"]');
 var MENSAJE_OK = 'Gracias, recibimos tu mensaje. Te contactamos pronto.';
 var MENSAJE_ERROR = 'No se pudo enviar tu mensaje. Revisa tu conexión e intenta de nuevo.';
 var campos = ['nombre', 'negocio', 'contacto', 'mensaje'];
+var ids = { nombre: 'nombre', negocio: 'negocio', contacto: 'dato-contacto', mensaje: 'mensaje' };
+function campo(c){ return document.getElementById(ids[c]); }
 
 function mostrar(texto, esError){
 respuesta.textContent = texto;
@@ -285,15 +287,15 @@ respuesta.classList.toggle('respuesta-error', !!esError);
 }
 function marcarErrores(errores){
 campos.forEach(function(c){
-var el = document.getElementById(c);
+var el = campo(c);
 el.setAttribute('aria-invalid', errores && errores[c] ? 'true' : 'false');
 });
 var primero = campos.filter(function(c){ return errores && errores[c]; })[0];
-if (primero) document.getElementById(primero).focus();
+if (primero) campo(primero).focus();
 }
 function revisarLocal(){
 var errores = {};
-campos.forEach(function(c){ if (!document.getElementById(c).value.trim()) errores[c] = true; });
+campos.forEach(function(c){ if (!campo(c).value.trim()) errores[c] = true; });
 return errores;
 }
 
