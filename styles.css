@@ -192,7 +192,7 @@ h2 { font-size: clamp(1.7rem, 4.6vw, 2.5rem); font-weight: 800; max-width: 22ch;
 /* ---------- Qué incluye ---------- */
 .servicios { display: grid; gap: 14px; margin-top: 40px; }
 @media (min-width: 620px) { .servicios { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1000px) { .servicios { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
+@media (min-width: 1000px) { .servicios { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
 
 .servicio {
   background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--radio);
