@@ -1,0 +1,11 @@
+{
+  "name": "vdm-sitio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "latest"
+  }
+}

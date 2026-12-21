@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VDM — Vitrina Digital México</title>
+<meta name="description" content="Agencia de presencia digital en Tijuana: página web, Google Business, redes sociales y WhatsApp Business para tu negocio. Auditoría gratis.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -147,13 +148,20 @@
 <h2 id="titulo-contacto">Contáctanos</h2>
 <p class="seccion-intro">¿Listo para mejorar tu presencia digital?</p>
 <div class="contacto-inner">
-<form id="form-contacto" class="form-contacto" novalidate>
+<form id="form-contacto" class="form-contacto" action="/api/contacto" method="post" novalidate>
 <label for="nombre">Nombre</label>
-<input type="text" id="nombre" name="nombre" required>
+<input type="text" id="nombre" name="nombre" maxlength="80" autocomplete="name" required>
 <label for="negocio">Nombre del negocio</label>
-<input type="text" id="negocio" name="negocio" required>
+<input type="text" id="negocio" name="negocio" maxlength="120" autocomplete="organization" required>
+<label for="contacto">Teléfono o correo para responderte</label>
+<input type="text" id="contacto" name="contacto" maxlength="120" autocomplete="tel" inputmode="text" required>
 <label for="mensaje">Mensaje</label>
-<textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+<textarea id="mensaje" name="mensaje" rows="5" maxlength="2000" required></textarea>
+<div class="campo-trampa" aria-hidden="true">
+<label for="sitio_web">No llenes este campo</label>
+<input type="text" id="sitio_web" name="sitio_web" tabindex="-1" autocomplete="off">
+</div>
+<p class="nota-privacidad">Usamos estos datos solo para responder tu mensaje.</p>
 <button type="submit" class="btn btn-form">Enviar mensaje</button>
 </form>
 <div id="respuesta-form" class="respuesta-form" aria-live="polite"></div>
@@ -170,12 +178,66 @@
 (function(){
 var form = document.getElementById('form-contacto');
 var respuesta = document.getElementById('respuesta-form');
-var MENSAGE_OK = 'Gracias, tu mensaje quedó registrado. Te contactaremos cuando los canales de VDM estén activos.';
+var boton = form.querySelector('button[type="submit"]');
+var MENSAJE_OK = 'Gracias, recibimos tu mensaje. Te contactamos pronto.';
+var MENSAJE_ERROR = 'No se pudo enviar tu mensaje. Revisa tu conexión e intenta de nuevo.';
+var campos = ['nombre', 'negocio', 'contacto', 'mensaje'];
+
+function mostrar(texto, esError){
+respuesta.textContent = texto;
+respuesta.classList.toggle('respuesta-error', !!esError);
+}
+function marcarErrores(errores){
+campos.forEach(function(c){
+var el = document.getElementById(c);
+el.setAttribute('aria-invalid', errores && errores[c] ? 'true' : 'false');
+});
+var primero = campos.filter(function(c){ return errores && errores[c]; })[0];
+if (primero) document.getElementById(primero).focus();
+}
+function revisarLocal(){
+var errores = {};
+campos.forEach(function(c){ if (!document.getElementById(c).value.trim()) errores[c] = true; });
+return errores;
+}
+
 form.addEventListener('submit', function(e){
 e.preventDefault();
-respuesta.textContent = MENSAGE_OK;
-respuesta.setAttribute('aria-live','polite');
+var locales = revisarLocal();
+if (Object.keys(locales).length){
+marcarErrores(locales);
+mostrar('Llena todos los campos para poder responderte.', true);
+return;
+}
+marcarErrores(null);
+var datos = {};
+new FormData(form).forEach(function(v, k){ datos[k] = v; });
+boton.disabled = true;
+boton.textContent = 'Enviando…';
+mostrar('');
+fetch('/api/contacto', {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify(datos)
+}).then(function(r){
+return r.json().catch(function(){ return {}; }).then(function(j){ return { status: r.status, j: j }; });
+}).then(function(res){
+if (res.status === 200 && res.j.ok){
 form.reset();
+mostrar(MENSAJE_OK, false);
+} else if (res.j && res.j.errores){
+marcarErrores(res.j.errores);
+var lista = campos.filter(function(c){ return res.j.errores[c]; }).map(function(c){ return res.j.errores[c]; });
+mostrar(lista.join(' '), true);
+} else {
+mostrar((res.j && res.j.error) || MENSAJE_ERROR, true);
+}
+}).catch(function(){
+mostrar(MENSAJE_ERROR, true);
+}).then(function(){
+boton.disabled = false;
+boton.textContent = 'Enviar mensaje';
+});
 });
 })();
 </script>

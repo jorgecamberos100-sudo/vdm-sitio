@@ -543,3 +543,32 @@ overflow-x: hidden;
 .compromiso-grid > * {
 min-width: 0;
 }
+/* ---------- Formulario: estados ---------- */
+.form-contacto input[aria-invalid="true"],
+.form-contacto textarea[aria-invalid="true"] {
+border-color: #e5484d;
+}
+
+.campo-trampa {
+position: absolute;
+left: -10000px;
+width: 1px;
+height: 1px;
+overflow: hidden;
+}
+
+.nota-privacidad {
+margin-top: 14px;
+font-size: 0.85rem;
+color: var(--texto-suave);
+}
+
+.btn-form:disabled {
+opacity: 0.7;
+cursor: wait;
+}
+
+.respuesta-form.respuesta-error {
+background: rgba(229,72,77,0.10);
+border-color: #e5484d;
+}
