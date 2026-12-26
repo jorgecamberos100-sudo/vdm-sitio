@@ -1,0 +1,4 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "base64 -d og.jpg.b64 > og.jpg"
+}
