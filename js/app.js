@@ -2,6 +2,7 @@
 // Tema claro/oscuro, instalar como app, sin internet, giros, credencial con QR, QR para tu negocio,
 // lectura de fotos, asistente y la vitrina 3D.
 import { matriz } from "./qr.js";
+import { iniciarNegocio } from "./negocio.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -259,6 +260,7 @@ function hayWebGL() { try { const c = document.createElement("canvas"); return !
 function iniciar3D() {
   const zona = $("#demo-3d"), lienzo = $("#lienzo-3d"); if (!zona || !lienzo) return;
   const botones = $$("[data-vista]", zona), estado = $("#estado-3d");
+  conectarBotones();
   if (!hayWebGL()) { zona.classList.add("sin-3d"); if (estado) estado.textContent = "Tu navegador no muestra 3D. Abre el recorrido completo de Torre Mirador desde otro navegador."; return; }
   let api = null, cargando = false;
   const cargar = () => {
@@ -269,7 +271,20 @@ function iniciar3D() {
     }).catch(() => { zona.classList.add("sin-3d"); if (estado) estado.textContent = "No se pudo cargar la vitrina 3D. Revisa tu conexión y vuelve a abrir la página."; });
   };
   new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { cargar(); o.disconnect(); } }, { rootMargin: "400px" }).observe(zona);
-  botones.forEach((b) => b.addEventListener("click", () => { vibrar(); api && api.enfocar(+b.dataset.vista); }));
+  function conectarBotones() {
+  const TEXTOS = [
+    "Página web: tu negocio en el celular de tus clientes, con WhatsApp, mapa y reseñas a un toque.",
+    "Departamentos: recorridos y maquetas 3D para vender antes de terminar la obra.",
+    "Apps para ligas: tabla, goleo, credenciales y cobros en el celular de cada equipo.",
+    "Toda la vitrina: gírala con el dedo o acércate a cada pieza.",
+  ];
+  botones.forEach((b) => b.addEventListener("click", () => {
+    vibrar(); const i = +b.dataset.vista;
+    $("#vitrina-texto").textContent = TEXTOS[i];
+    botones.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    api && api.enfocar(i);
+  }));
+  }
 }
 
 /* ---------- Aparecer al bajar ---------- */
@@ -295,10 +310,13 @@ document.addEventListener("pointerdown", (e) => { const b = e.target.closest(".b
 ["pointerup", "pointercancel", "pointerleave"].forEach((ev) => document.addEventListener(ev, () => $$(".presionado").forEach((b) => b.classList.remove("presionado")), { passive: true }));
 
 /* ---------- "Quiero esto": deja escrito el giro en el formulario ---------- */
+function iniciarAbrir() {
+  $$("[data-abrir]").forEach((a) => a.addEventListener("click", () => { const t = document.getElementById(a.dataset.abrir); t && t.click(); }));
+}
 function iniciarPedir() {
   $$("[data-pedir]").forEach((a) => a.addEventListener("click", () => {
     const m = $("#mensaje"); if (m && !m.value.trim()) m.value = a.dataset.pedir + ". Me interesa lo que vi en la página.";
   }));
 }
 
-iniciarPedir(); iniciarTema(); iniciarInstalar(); iniciarSinInternet(); iniciarGiros(); iniciarCredencial(); iniciarQR(); iniciarFoto(); iniciarAsistente(); iniciar3D(); iniciarAparecer(); iniciarCompartir();
+iniciarPedir(); iniciarNegocio(); iniciarAbrir(); iniciarTema(); iniciarInstalar(); iniciarSinInternet(); iniciarGiros(); iniciarCredencial(); iniciarQR(); iniciarFoto(); iniciarAsistente(); iniciar3D(); iniciarAparecer(); iniciarCompartir();

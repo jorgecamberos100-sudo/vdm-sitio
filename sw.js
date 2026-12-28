@@ -1,6 +1,6 @@
 // VDM sin internet: guarda la página y sus piezas. Siempre pide lo más nuevo y usa lo guardado solo si no hay señal.
-const VERSION = "vdm-2026-12-28a";
-const BASE = ["/", "/index.html", "/styles.css", "/js/app.js", "/js/qr.js", "/privacidad.html", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png", "/og.jpg"];
+const VERSION = "vdm-2026-12-28b";
+const BASE = ["/", "/index.html", "/styles.css", "/js/app.js", "/js/qr.js", "/js/negocio.js", "/privacidad.html", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png", "/og.jpg"];
 const TRES_D = ["/js/vitrina3d.js", "/vendor/three/build/three.module.js", "/vendor/three/build/three.core.js", "/vendor/three/examples/jsm/controls/OrbitControls.js", "/vendor/three/examples/jsm/environments/RoomEnvironment.js", "/vendor/three/examples/jsm/geometries/RoundedBoxGeometry.js"];
 
 self.addEventListener("install", (e) => {
