@@ -601,3 +601,4 @@ a.capacidad:hover { border-color: var(--linea-fuerte); transform: translateY(-2p
 .sin-3d { grid-template-columns: 1fr !important; }
 .sin-3d .demo-3d-escena { display: none; }
 .sin-3d .demo-3d-texto .chips { display: none; }
+[hidden] { display: none !important; }
