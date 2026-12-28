@@ -598,3 +598,5 @@ a.capacidad:hover { border-color: var(--linea-fuerte); transform: translateY(-2p
   .burbuja, .giro, .hoja[open] { animation: none; }
   .escribiendo i { animation: none; }
 }
+.sin-3d { grid-template-columns: 1fr !important; }
+.sin-3d .demo-3d-escena { display: none; }
