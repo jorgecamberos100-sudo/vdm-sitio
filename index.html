@@ -2,10 +2,18 @@
 <html lang="es-MX">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>VDM — Vitrina Digital México | Página web y Google Maps para negocios en Tijuana</title>
 <meta name="description" content="Página web, Google Business y WhatsApp Business para tu negocio en Tijuana. Lista en 72 horas y la ves antes de pagar. Pide tu auditoría gratis.">
 <meta name="theme-color" content="#0c0e12">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="VDM">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>try{var t=localStorage.getItem("vdm-tema");if(t==="claro"||t==="oscuro")document.documentElement.setAttribute("data-tema",t)}catch(e){}</script>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
 <meta property="og:title" content="VDM — Vitrina Digital México">
@@ -20,8 +28,10 @@
 <meta name="twitter:title" content="VDM — Vitrina Digital México">
 <meta name="twitter:description" content="Tu negocio de Tijuana con página web, Google Maps y WhatsApp Business. Lista en 72 horas y la ves antes de pagar.">
 <meta name="twitter:image" content="https://vdm-sitio.vercel.app/og.jpg">
+<link rel="icon" type="image/png" sizes="64x64" href="/icons/favicon-64.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f0b429'/%3E%3Cpath d='M16 20l16 26 16-26' fill='none' stroke='%2312100a' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
+<link rel="modulepreload" href="/js/app.js">
 </head>
 <body>
 
@@ -35,10 +45,18 @@
 </a>
 <nav class="nav" aria-label="Secciones">
 <a href="#incluye">Qué incluye</a>
+<a href="#apps">Apps</a>
+<a href="#pruebalo">Pruébalo</a>
+<a href="#giros">Por giro</a>
 <a href="#como">Cómo funciona</a>
 <a href="#precios">Precios</a>
 <a href="#preguntas">Preguntas</a>
 </nav>
+<button type="button" id="boton-tema" class="boton-icono" data-modo="auto" aria-label="Cambiar tema">
+<svg class="i-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z" class="relleno"/></svg>
+<svg class="i-claro" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+<svg class="i-oscuro" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+</button>
 <a href="#contacto" class="boton boton-chico">Auditoría gratis</a>
 </div>
 </header>
@@ -52,6 +70,7 @@
 <p class="antetitulo">Agencia de presencia digital en Tijuana</p>
 <h1>Que tus clientes te encuentren en Google y te escriban hoy.</h1>
 <p class="portada-sub">Página web, Google Maps y WhatsApp Business para tu negocio. Lo dejamos listo en 72 horas y lo ves antes de pagar.</p>
+<p class="portada-nuevo"><span class="punto" aria-hidden="true"></span><span>También apps para el celular, showrooms 3D y sistemas a la medida. <a href="#pruebalo">Pruébalos aquí</a></span></p>
 <div class="portada-acciones">
 <a href="#contacto" class="boton">Pide tu auditoría gratis</a>
 <a href="#precios" class="boton boton-secundario">Ver precios</a>
@@ -123,6 +142,201 @@
 <h3>Reporte mensual</h3>
 <p>Cada mes te decimos qué está funcionando y qué mejorar.</p>
 </article>
+</div>
+</div>
+</section>
+
+<!-- Apps y sistemas -->
+<section id="apps" class="seccion seccion-alterna" aria-labelledby="t-apps">
+<div class="contenedor">
+<p class="antetitulo">Apps y sistemas</p>
+<h2 id="t-apps">Más que una página: apps que trabajan por tu negocio</h2>
+<p class="intro">Lo mismo que ya funciona en las apps que construimos, adaptado a tu giro. Las que dicen <span class="marca-demo">Pruébalo aquí</span> funcionan en esta misma página.</p>
+<div class="capacidades">
+<a class="capacidad aparece" href="#demo-app"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><h3>App instalable en el celular</h3><p>Con su ícono en la pantalla de inicio, sin tiendas, en Android y iPhone.</p><span class="marca-demo">Pruébalo aquí</span></a>
+<a class="capacidad aparece" href="#demo-app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></svg><h3>Funciona sin internet</h3><p>Abre con lo último que se cargó aunque se vaya la señal.</p><span class="marca-demo">Pruébalo aquí</span></a>
+<a class="capacidad aparece" href="#demo-3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg><h3>Showroom y recorrido 3D</h3><p>Tus clientes ven tu local, departamentos o productos como si estuvieran ahí.</p><span class="marca-demo">Pruébalo aquí</span></a>
+<a class="capacidad aparece" href="#demo-asistente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg><h3>Asistente que responde solo</h3><p>Contesta las preguntas de siempre a cualquier hora, con la información de tu negocio.</p><span class="marca-demo">Pruébalo aquí</span></a>
+<a class="capacidad aparece" href="#demo-credencial"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><circle cx="8" cy="11" r="2"/><path d="M5 16a3 3 0 0 1 6 0M14 10h5M14 14h3"/></svg><h3>Credenciales digitales con QR</h3><p>Para socios, jugadores, alumnos o clientes frecuentes. Se validan al escanear.</p><span class="marca-demo">Pruébalo aquí</span></a>
+<a class="capacidad aparece" href="#demo-qr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 17v4"/></svg><h3>Códigos QR para tu negocio</h3><p>Que abran tu WhatsApp con un mensaje listo o tu página, para mesas, mostrador o volantes.</p><span class="marca-demo">Pruébalo aquí</span></a>
+<a class="capacidad aparece" href="#demo-foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><h3>Lectura de hojas por foto</h3><p>Le tomas foto a una hoja o ticket y el texto se captura solo, en el mismo celular.</p><span class="marca-demo">Pruébalo aquí</span></a>
+<a class="capacidad aparece" href="#boton-tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/></svg><h3>Modo claro y oscuro</h3><p>Se acomoda solo a cómo tienes tu celular, o lo eliges tú.</p><span class="marca-demo">Pruébalo aquí</span></a>
+<div class="capacidad aparece"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12.2c0-.6-.1-1.2-.2-1.7H12v3.3h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.6-3.9 2.6-6.5z"/><path d="M12 21c2.4 0 4.5-.8 5.9-2.2L15 16.5c-.8.5-1.8.9-3 .9a5.2 5.2 0 0 1-4.9-3.6H4.1v2.3A9 9 0 0 0 12 21z"/><path d="M7.1 13.8a5.4 5.4 0 0 1 0-3.6V7.9h-3a9 9 0 0 0 0 8.2z"/><path d="M12 6.6c1.3 0 2.5.5 3.4 1.3l2.6-2.6A9 9 0 0 0 4.1 7.9l3 2.3A5.2 5.2 0 0 1 12 6.6z"/></svg><h3>Entrar con Google en un toque</h3><p>Cuentas para tus clientes o tu equipo, sin contraseñas que olvidar.</p></div>
+<div class="capacidad aparece"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg><h3>Cobros y cuentas al día</h3><p>Quién pagó, quién debe y cuánto entra, con comprobantes y sin hojas sueltas.</p></div>
+<div class="capacidad aparece"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h3"/></svg><h3>Citas, reservas y calendario</h3><p>Tus clientes apartan su lugar y tú ves tu día completo en el celular.</p></div>
+<div class="capacidad aparece"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>Tablas, resultados y estadísticas</h3><p>Posiciones, goleo y resultados al momento para ligas, torneos y competencias.</p></div>
+<div class="capacidad aparece"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><h3>Reportes listos para imprimir</h3><p>En PDF o en hoja de cálculo, con un toque, para tus cuentas o tus juntas.</p></div>
+<div class="capacidad aparece"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><h3>Panel con permisos</h3><p>Cada encargado ve y cambia solo lo suyo. Todo queda registrado.</p></div>
+<div class="capacidad aparece"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 9v11"/></svg><h3>Catálogo o menú digital</h3><p>Tus productos o platillos con foto y precio, fáciles de cambiar.</p></div>
+<div class="capacidad aparece"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg><h3>Pedidos y avisos por WhatsApp</h3><p>Botones que abren el chat con el mensaje ya escrito y la información del pedido.</p></div>
+</div>
+</div>
+</section>
+
+<!-- Pruébalo aquí -->
+<section id="pruebalo" class="seccion" aria-labelledby="t-pruebalo">
+<div class="contenedor">
+<p class="antetitulo">Pruébalo aquí</p>
+<h2 id="t-pruebalo">No te lo contamos: tócalo</h2>
+<p class="intro">Todo lo de esta sección funciona de verdad, en tu celular o en tu computadora. Nada de lo que escribas sale de tu aparato.</p>
+
+<div id="demo-3d" class="demo demo-3d aparece">
+<div class="demo-3d-escena">
+<canvas id="lienzo-3d" aria-label="Vitrina 3D de VDM. Arrastra para girarla."></canvas>
+<div class="demo-3d-respaldo" aria-hidden="true"><span></span><span></span><span></span></div>
+<p class="demo-3d-pista" aria-hidden="true">Arrastra para girar · pellizca para acercar</p>
+</div>
+<div class="demo-3d-texto">
+<h3>Showroom 3D</h3>
+<p>Una vitrina que se mueve con el dedo, con luz y sombras reales. Así presentamos departamentos, locales o productos.</p>
+<div class="chips" role="group" aria-label="Acercarse a">
+<button type="button" class="chip" data-vista="0" aria-pressed="false">Página web</button>
+<button type="button" class="chip" data-vista="1" aria-pressed="false">Departamentos</button>
+<button type="button" class="chip" data-vista="2" aria-pressed="false">Apps para ligas</button>
+<button type="button" class="chip" data-vista="3" aria-pressed="false">Ver todo</button>
+</div>
+<p id="estado-3d" class="demo-nota" role="status"></p>
+<a class="boton boton-secundario" href="https://jorgecamberos100-sudo.github.io/showroom-muestra-torre-mirador/" target="_blank" rel="noopener">Ver un recorrido completo de muestra</a>
+</div>
+</div>
+
+<div class="demos">
+<article id="demo-app" class="demo aparece">
+<div class="demo-cabeza"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><h3>Instala esta página como app</h3></div>
+<p>Queda en tu pantalla de inicio con su ícono y abre aunque no tengas señal. Así quedan las apps que hacemos para tu negocio.</p>
+<button type="button" class="boton boton-bloque" data-instalar>Instalar VDM</button>
+<p id="estado-instalar" class="demo-nota" role="status">En Android se instala con un toque. En iPhone te enseñamos cómo.</p>
+</article>
+
+<article id="demo-asistente" class="demo demo-chat aparece">
+<div class="demo-cabeza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><h3>Asistente que responde solo</h3></div>
+<div id="chat-mensajes" class="chat-mensajes" aria-live="polite" aria-label="Conversación con el asistente">
+<div class="burbuja burbuja-vdm">Hola, soy el asistente de VDM. Pregúntame qué hacemos, cuánto tarda o cómo funciona.</div>
+</div>
+<div class="chips chips-chicos">
+<button type="button" class="chip" data-pregunta="¿Cuánto tarda mi página?">¿Cuánto tarda?</button>
+<button type="button" class="chip" data-pregunta="¿Hacen apps?">¿Hacen apps?</button>
+<button type="button" class="chip" data-pregunta="Tengo un restaurante">Tengo un restaurante</button>
+</div>
+<form id="form-chat" class="chat-form">
+<label for="chat-campo" class="solo-lector">Escribe tu pregunta</label>
+<input id="chat-campo" type="text" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="Escribe tu pregunta">
+<button type="submit" class="boton boton-icono-lleno" aria-label="Enviar pregunta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg></button>
+</form>
+</article>
+
+<article id="demo-credencial" class="demo aparece">
+<div class="demo-cabeza"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><circle cx="8" cy="11" r="2"/><path d="M5 16a3 3 0 0 1 6 0M14 10h5M14 14h3"/></svg><h3>Credencial digital con QR</h3></div>
+<canvas id="lienzo-credencial" class="lienzo-credencial" role="img" aria-label="Vista previa de la credencial"></canvas>
+<form id="form-credencial" class="formulario formulario-compacto">
+<div class="campos-2">
+<div><label for="cred-nombre">Nombre</label><input id="cred-nombre" name="nombre" maxlength="40" autocomplete="off" placeholder="Tu nombre"></div>
+<div><label for="cred-rol">Tipo</label><input id="cred-rol" name="rol" maxlength="30" autocomplete="off" placeholder="Socio, jugador, alumno"></div>
+</div>
+<label for="cred-negocio">Negocio</label><input id="cred-negocio" name="negocio" maxlength="40" autocomplete="organization" placeholder="Tu negocio">
+<div class="acciones-2">
+<button type="submit" class="boton">Guardar o compartir</button>
+<button type="button" id="credencial-nueva" class="boton boton-secundario">Otro folio</button>
+</div>
+</form>
+</article>
+
+<article id="demo-qr" class="demo aparece">
+<div class="demo-cabeza"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 17v4"/></svg><h3>Código QR para tu negocio</h3></div>
+<div class="qr-grid">
+<canvas id="lienzo-qr" class="lienzo-qr" role="img" aria-label="Código QR generado"></canvas>
+<form id="form-qr" class="formulario formulario-compacto" novalidate>
+<fieldset class="segmentos"><legend class="solo-lector">Qué abre el código</legend>
+<label><input type="radio" name="tipo" value="whatsapp" checked><span>WhatsApp</span></label>
+<label><input type="radio" name="tipo" value="web"><span>Página web</span></label>
+</fieldset>
+<label for="qr-dato">Número de WhatsApp (10 dígitos)</label>
+<input id="qr-dato" type="tel" inputmode="tel" maxlength="80" autocomplete="tel" placeholder="664 123 4567" aria-describedby="qr-error">
+<p id="qr-error" class="error-campo" role="alert"></p>
+<label for="qr-mensaje">Mensaje que llega escrito</label>
+<input id="qr-mensaje" maxlength="80" autocomplete="off" placeholder="Hola, vi su código y quiero información.">
+<p id="qr-destino" class="demo-nota"></p>
+<button type="submit" class="boton boton-bloque">Guardar o compartir el código</button>
+</form>
+</div>
+</article>
+
+<article id="demo-foto" class="demo aparece">
+<div class="demo-cabeza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><h3>Leer una hoja por foto</h3></div>
+<p>Toma foto a un ticket, una lista o una hoja impresa. El texto sale aquí, leído en tu mismo celular.</p>
+<label class="boton boton-bloque boton-archivo">Tomar o elegir foto<input id="foto-archivo" type="file" accept="image/*" capture="environment"></label>
+<img id="foto-vista" class="foto-vista" alt="Foto que elegiste" hidden>
+<progress id="foto-barra" class="foto-barra" max="1" value="0" hidden>Leyendo</progress>
+<p id="foto-estado" class="demo-nota" role="status">Funciona mejor con letra impresa y buena luz.</p>
+<label for="foto-texto" class="solo-lector">Texto leído</label>
+<textarea id="foto-texto" class="foto-texto" rows="5" placeholder="Aquí aparece el texto"></textarea>
+<button type="button" id="foto-copiar" class="boton boton-secundario boton-bloque" disabled>Copiar texto</button>
+</article>
+</div>
+</div>
+</section>
+
+<!-- Por giro -->
+<section id="giros" class="seccion seccion-alterna" aria-labelledby="t-giros">
+<div class="contenedor">
+<p class="antetitulo">Por giro</p>
+<h2 id="t-giros">Lo que le sirve a tu tipo de negocio</h2>
+<p class="intro">Elige tu giro y te decimos con qué empezaríamos. Todo se arma a la medida.</p>
+<div class="pestanas" role="tablist" aria-label="Giros">
+<button type="button" role="tab" id="tab-rest" aria-controls="giro-rest" aria-selected="true">Restaurantes</button>
+<button type="button" role="tab" id="tab-inmo" aria-controls="giro-inmo" aria-selected="false" tabindex="-1">Inmobiliarias</button>
+<button type="button" role="tab" id="tab-liga" aria-controls="giro-liga" aria-selected="false" tabindex="-1">Ligas y clubes</button>
+<button type="button" role="tab" id="tab-salud" aria-controls="giro-salud" aria-selected="false" tabindex="-1">Consultorios</button>
+<button type="button" role="tab" id="tab-belleza" aria-controls="giro-belleza" aria-selected="false" tabindex="-1">Estéticas y barberías</button>
+<button type="button" role="tab" id="tab-gym" aria-controls="giro-gym" aria-selected="false" tabindex="-1">Gimnasios</button>
+<button type="button" role="tab" id="tab-escuela" aria-controls="giro-escuela" aria-selected="false" tabindex="-1">Escuelas</button>
+<button type="button" role="tab" id="tab-taller" aria-controls="giro-taller" aria-selected="false" tabindex="-1">Talleres y servicios</button>
+<button type="button" role="tab" id="tab-tienda" aria-controls="giro-tienda" aria-selected="false" tabindex="-1">Tiendas</button>
+</div>
+<div class="giro" role="tabpanel" id="giro-rest" aria-labelledby="tab-rest" tabindex="0">
+<p class="giro-frase">Que te encuentren con hambre y te pidan en un toque.</p>
+<ul class="giro-lista"><li>Página con menú digital fácil de cambiar</li><li>Google Maps con horario y fotos al día</li><li>QR en cada mesa que abre el menú o tu WhatsApp</li><li>Asistente que contesta horario, ubicación y pedidos</li><li>Pedidos por WhatsApp con el mensaje ya escrito</li></ul>
+<a href="#contacto" class="boton" data-pedir="Tengo un restaurante">Quiero esto para mi restaurante</a>
+</div>
+<div class="giro" role="tabpanel" id="giro-inmo" aria-labelledby="tab-inmo" tabindex="0" hidden>
+<p class="giro-frase">Que recorran el departamento antes de visitarlo.</p>
+<ul class="giro-lista"><li>Showroom y recorrido 3D de cada modelo</li><li>Disponibilidad por piso y unidad, siempre al día</li><li>QR en la obra que abre la unidad exacta</li><li>Simulador de pagos y ficha por unidad</li><li>Solicitudes de visita directo a tu formulario</li></ul>
+<a href="#contacto" class="boton" data-pedir="Tengo una inmobiliaria o desarrollo">Quiero esto para mi desarrollo</a>
+</div>
+<div class="giro" role="tabpanel" id="giro-liga" aria-labelledby="tab-liga" tabindex="0" hidden>
+<p class="giro-frase">Tu liga ordenada, con todo en el celular de cada equipo.</p>
+<ul class="giro-lista"><li>Tabla de posiciones, goleo y resultados al momento</li><li>Calendario, alineaciones y registro de jugadores</li><li>Credenciales con QR para cada jugador</li><li>Cobros por equipo y por jugador, con comprobantes</li><li>Lectura de actas por foto y reportes en PDF</li></ul>
+<a href="#contacto" class="boton" data-pedir="Tengo una liga o club deportivo">Quiero esto para mi liga</a>
+</div>
+<div class="giro" role="tabpanel" id="giro-salud" aria-labelledby="tab-salud" tabindex="0" hidden>
+<p class="giro-frase">Menos llamadas, más citas confirmadas.</p>
+<ul class="giro-lista"><li>Página con tus servicios y tu ubicación en Google Maps</li><li>Citas en línea con recordatorio por WhatsApp</li><li>Asistente que responde horarios y preparación</li><li>Kit para pedir reseñas a tus pacientes contentos</li></ul>
+<a href="#contacto" class="boton" data-pedir="Tengo un consultorio o clínica">Quiero esto para mi consultorio</a>
+</div>
+<div class="giro" role="tabpanel" id="giro-belleza" aria-labelledby="tab-belleza" tabindex="0" hidden>
+<p class="giro-frase">Tu agenda llena sin estar contestando todo el día.</p>
+<ul class="giro-lista"><li>Reservas en línea por servicio y por estilista</li><li>Catálogo de servicios con precio</li><li>Credencial de cliente frecuente con QR</li><li>Google Maps y reseñas al día</li></ul>
+<a href="#contacto" class="boton" data-pedir="Tengo una estética o barbería">Quiero esto para mi negocio</a>
+</div>
+<div class="giro" role="tabpanel" id="giro-gym" aria-labelledby="tab-gym" tabindex="0" hidden>
+<p class="giro-frase">Socios al corriente y entrada sin filas.</p>
+<ul class="giro-lista"><li>App instalable para tus socios</li><li>Credencial de socio con QR para la entrada</li><li>Cobro de mensualidades y quién debe</li><li>Horario de clases y reservas de lugar</li></ul>
+<a href="#contacto" class="boton" data-pedir="Tengo un gimnasio">Quiero esto para mi gimnasio</a>
+</div>
+<div class="giro" role="tabpanel" id="giro-escuela" aria-labelledby="tab-escuela" tabindex="0" hidden>
+<p class="giro-frase">Papás informados y colegiaturas en orden.</p>
+<ul class="giro-lista"><li>Página con inscripciones en línea</li><li>Credencial de alumno con QR</li><li>Registro de pagos y colegiaturas</li><li>Avisos a papás por WhatsApp</li><li>Reportes listos para imprimir</li></ul>
+<a href="#contacto" class="boton" data-pedir="Tengo una escuela o academia">Quiero esto para mi escuela</a>
+</div>
+<div class="giro" role="tabpanel" id="giro-taller" aria-labelledby="tab-taller" tabindex="0" hidden>
+<p class="giro-frase">Que te llamen a ti cuando busquen en Google.</p>
+<ul class="giro-lista"><li>Google Maps optimizado para tu zona</li><li>Página con tus trabajos y botón de WhatsApp</li><li>Cotizaciones con fotos que mandan tus clientes</li><li>Kit de reseñas y reporte mensual</li></ul>
+<a href="#contacto" class="boton" data-pedir="Tengo un taller o doy servicios">Quiero esto para mi taller</a>
+</div>
+<div class="giro" role="tabpanel" id="giro-tienda" aria-labelledby="tab-tienda" tabindex="0" hidden>
+<p class="giro-frase">Tu catálogo abierto las 24 horas.</p>
+<ul class="giro-lista"><li>Catálogo con fotos y precios</li><li>Pedidos por WhatsApp con el carrito ya escrito</li><li>Showroom 3D de tus productos estrella</li><li>QR en mostrador y volantes</li></ul>
+<a href="#contacto" class="boton" data-pedir="Tengo una tienda">Quiero esto para mi tienda</a>
 </div>
 </div>
 </section>
@@ -218,6 +432,18 @@
 <summary>¿Cuánto cuesta la auditoría?</summary>
 <p>Nada. Déjanos tus datos en el formulario y te contactamos.</p>
 </details>
+<details class="pregunta">
+<summary>¿Las apps se descargan de una tienda?</summary>
+<p>No hace falta. Se instalan desde el navegador del celular, con su ícono, en Android y en iPhone. Esta misma página se instala igual.</p>
+</details>
+<details class="pregunta">
+<summary>¿Cuánto cuesta una app o un showroom 3D?</summary>
+<p>Depende de lo que necesites. En la auditoría gratis vemos tu caso y te damos el precio antes de empezar.</p>
+</details>
+<details class="pregunta">
+<summary>¿Manejan redes sociales?</summary>
+<p>No. Nos enfocamos en tu página, tus apps y que te encuentren en Google.</p>
+</details>
 </div>
 </section>
 
@@ -249,7 +475,7 @@
 <input type="text" id="sitio_web" name="sitio_web" tabindex="-1" autocomplete="off">
 </div>
 <button type="submit" class="boton boton-bloque">Enviar mensaje</button>
-<p class="nota-privacidad">Usamos estos datos solo para responder tu mensaje.</p>
+<p class="nota-privacidad">Usamos estos datos solo para responder tu mensaje. <a href="/privacidad.html">Aviso de privacidad</a></p>
 </form>
 <div id="respuesta-form" class="respuesta-form" role="status" aria-live="polite"></div>
 </div>
@@ -262,6 +488,7 @@
 <div class="contenedor pie-inner">
 <p><strong>VDM</strong> — Vitrina Digital México</p>
 <p>Presencia digital para negocios de Tijuana.</p>
+<p class="pie-enlaces"><a href="/privacidad.html">Aviso de privacidad</a><button type="button" class="enlace" data-compartir>Compartir por WhatsApp</button><button type="button" class="enlace" data-instalar>Instalar como app</button></p>
 </div>
 </footer>
 
@@ -335,5 +562,18 @@ boton.textContent = 'Enviar mensaje';
 })();
 </script>
 
+<div id="sin-red" class="sin-red" role="status" hidden>Sin internet. Lo que ya cargó sigue aquí.</div>
+<div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+<dialog id="hoja-iphone" class="hoja" aria-labelledby="hoja-titulo">
+<div class="hoja-asa" aria-hidden="true"></div>
+<h3 id="hoja-titulo">Instálala en tu iPhone en 3 pasos</h3>
+<ol id="hoja-pasos" class="hoja-pasos">
+<li>Toca el botón <strong>Compartir</strong> de Safari, el cuadro con la flecha hacia arriba.</li>
+<li>Baja y elige <strong>Agregar a inicio</strong>.</li>
+<li>Toca <strong>Agregar</strong>. Queda con su ícono, como cualquier app.</li>
+</ol>
+<button type="button" class="boton boton-bloque" data-cerrar>Entendido</button>
+</dialog>
+<script type="module" src="/js/app.js"></script>
 </body>
 </html>
