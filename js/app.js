@@ -132,7 +132,7 @@ function iniciarCredencial() {
     g.fillStyle = "#fff"; rr(g, 668, 150, 290, 290, 22); g.fill();
     pintarQR(g, `Credencial de muestra · ${negocio} · ${nombre} · ${rol} · Folio ${folio}`.slice(0, 200), 680, 162, 266);
     g.fillStyle = "#aab3bf"; g.font = `600 20px ${fuente}`; g.textAlign = "center"; g.fillText("Escanéala para validar", 813, 476); g.textAlign = "left";
-    g.fillStyle = "#7f8a98"; g.font = `500 18px ${fuente}`; g.fillText("Muestra hecha en vitrina digital méxico", 56, 572);
+    g.fillStyle = "#7f8a98"; g.font = `500 18px ${fuente}`; g.fillText("Muestra hecha por VDM, Vitrina Digital México", 56, 572);
     g.restore();
   }
   form.addEventListener("input", dibujar);
