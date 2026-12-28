@@ -117,7 +117,7 @@ export function iniciarNegocio() {
   cargar();
   // Pestañas
   const tabs = $$('[role="tab"]', raiz);
-  const elegir = (t) => { tabs.forEach((x) => { const si = x === t; x.setAttribute("aria-selected", si); x.tabIndex = si ? 0 : -1; $("#" + x.getAttribute("aria-controls")).hidden = !si; }); };
+  const elegir = (t) => { tabs.forEach((x) => { const si = x === t; x.setAttribute("aria-selected", si); x.tabIndex = si ? 0 : -1; $("#" + x.getAttribute("aria-controls")).hidden = !si; }); t.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); };
   tabs.forEach((t, i) => { t.addEventListener("click", () => elegir(t)); t.addEventListener("keydown", (e) => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; elegir(n); n.focus(); } }); });
 
   raiz.addEventListener("click", (e) => {
